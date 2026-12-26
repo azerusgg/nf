@@ -1,0 +1,350 @@
+# PROJECT: NATUREFLOW — AESTHETIC POMODORO STUDY ROOM
+
+You are a senior frontend engineer, creative developer and UI/UX designer.
+
+Your task is to create a polished, fully functional, immersive Pomodoro study website inspired by aesthetic study-room websites such as StudyWithMe.io.
+
+Create an original implementation and visual identity. Do not copy their source code, branding or exact interface.
+
+The website should feel like a peaceful virtual study room surrounded by nature.
+
+The selected design direction is:
+- Aesthetic: Nature / Lofi
+- Layout: Full-screen centered timer
+- Additional features: Task manager, ambient sounds and study statistics.
+
+The project name is NatureFlow.
+
+---
+
+# 1. CORE DESIGN PHILOSOPHY
+
+The website must prioritize atmosphere, simplicity and usability.
+
+Imagine a person studying inside a cozy cabin while rain falls outside a forest window.
+
+Design characteristics:
+- Immersive full-screen backgrounds.
+- Beautiful natural scenery.
+- Minimalist centered interface.
+- Elegant typography.
+- Subtle glassmorphism.
+- Soft animations.
+- Natural green, earthy brown and warm cream colors.
+- No clutter.
+- No advertisements.
+
+The timer must remain the primary focus.
+
+Do not make this look like a conventional admin dashboard.
+
+# 2. MAIN INTERFACE
+
+Create a full-screen responsive layout.
+
+CENTER:
+- Large countdown timer.
+- Current session label.
+- Circular or minimal progress indicator.
+- Start / Pause button.
+- Reset button.
+- Skip session button.
+- Session progress indicator.
+- Current task label, if one is selected.
+
+TOP LEFT:
+- NatureFlow logo or simple text branding.
+- Small optional date and time display.
+
+TOP RIGHT:
+- Background selection.
+- Settings.
+- Fullscreen toggle.
+
+BOTTOM:
+- Compact task, sound and statistics controls.
+- Optional unobtrusive session counter.
+
+All secondary panels should be collapsible or open as floating glass panels.
+
+The background must remain visible and visually dominant.
+
+# 3. NATURE BACKGROUND SYSTEM
+
+Create several background presets:
+1. Misty forest.
+2. Rainy cabin window.
+3. Mountain landscape.
+4. Forest lake.
+5. Cozy woodland interior.
+6. Night forest.
+
+Allow the user to:
+- Switch between backgrounds.
+- Upload a custom background.
+- Adjust brightness.
+- Adjust blur.
+- Enable or disable subtle visual effects.
+
+Use smooth crossfade transitions when changing backgrounds.
+
+Use properly licensed local image assets or user-uploaded images. Do not hotlink copyrighted images.
+
+Provide attractive CSS-based fallback backgrounds if image assets are unavailable.
+
+# 4. POMODORO TIMER ENGINE
+
+Implement a reliable timer with:
+
+SESSION TYPES:
+- Focus.
+- Short break.
+- Long break.
+
+DEFAULT DURATIONS:
+- Focus: 25 minutes.
+- Short break: 5 minutes.
+- Long break: 15 minutes.
+- Long break after 4 completed focus sessions.
+
+FUNCTIONALITY:
+- Start.
+- Pause.
+- Resume.
+- Reset.
+- Skip.
+- Automatic session progression.
+- Configurable durations.
+- Configurable long-break frequency.
+- Session completion sound.
+- Optional browser notifications.
+- Optional automatic break and focus transitions.
+
+Use timestamp-based countdown calculations rather than decrementing a counter every second.
+
+Handle:
+- Browser tab switching.
+- Page refreshes.
+- Timer suspension.
+- Browser sleep.
+- Changing durations while running.
+- Timer reset and skip behavior.
+
+Persist the active session and its remaining time in localStorage.
+
+Use the Page Visibility API where appropriate.
+
+# 5. TASK MANAGER
+
+Create a floating task panel.
+
+Features:
+- Add tasks.
+- Delete tasks.
+- Edit task names.
+- Mark tasks completed.
+- Select an active task.
+- Display completed and pending task counts.
+- Save tasks locally.
+
+Keep the interface compact and elegant.
+
+Do not let the task panel obstruct the timer.
+
+# 6. AMBIENT SOUND SYSTEM
+
+Create an ambient audio panel.
+
+Include:
+- Rain.
+- Forest ambience.
+- Birds.
+- Fireplace.
+- White noise.
+
+Features:
+- Play and pause.
+- Individual volume controls.
+- Master volume.
+- Mute all.
+- Visual indication of active sounds.
+- Allow multiple ambient layers to play together.
+
+Use legally available audio assets stored locally in the project.
+
+Do not autoplay audio. Audio must only begin after user interaction.
+
+If an audio file is missing, show a friendly unavailable state rather than breaking the interface.
+
+# 7. STUDY STATISTICS
+
+Create a compact floating statistics panel.
+
+Display:
+- Total completed focus sessions.
+- Total focus minutes.
+- Today's completed sessions.
+- Today's focus time.
+- Current study streak.
+- Weekly focus history.
+
+Use a clean and minimal visual presentation.
+
+Use a lightweight chart if appropriate.
+
+Statistics must persist across browser sessions using localStorage.
+
+Ensure sessions are only counted once when completed.
+
+# 8. SETTINGS PANEL
+
+Create a floating settings panel.
+
+Include:
+- Focus duration.
+- Short break duration.
+- Long break duration.
+- Sessions before long break.
+- Auto-start breaks.
+- Auto-start focus sessions.
+- Completion sound toggle.
+- Notification toggle.
+- Background brightness.
+- Background blur.
+- Sound preferences.
+- Reset all settings.
+
+Validate all duration inputs.
+
+Save preferences automatically.
+
+# 9. VISUAL DETAILS AND ANIMATIONS
+
+Use:
+- Smooth opacity transitions.
+- Subtle background parallax, if performance allows.
+- Gentle button hover effects.
+- Animated progress indicator.
+- Soft shadows.
+- Glassmorphism panels.
+- Responsive typography.
+
+Animations should be subtle and must not interfere with studying.
+
+Provide a reduced-motion accessibility option.
+
+# 10. TECHNICAL STACK
+
+Use:
+- HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- localStorage.
+- Web Audio API only where appropriate.
+
+Avoid unnecessary frameworks.
+
+Organize the code into reusable modules.
+
+Suggested structure:
+
+index.html
+css/
+  style.css
+  animations.css
+js/
+  app.js
+  timer.js
+  tasks.js
+  sounds.js
+  statistics.js
+  settings.js
+assets/
+  backgrounds/
+  sounds/
+
+No backend is required.
+
+# 11. PERFORMANCE AND RELIABILITY
+
+Requirements:
+- Fast initial loading.
+- Lazy-load nonessential background images.
+- Optimize image sizes.
+- Avoid unnecessary dependencies.
+- Avoid memory leaks.
+- Handle missing assets gracefully.
+- Support modern desktop and mobile browsers.
+- Ensure keyboard accessibility.
+- Include accessible labels for controls.
+
+The application must work without an internet connection after its assets have been loaded.
+
+# 12. IMPORTANT RESTRICTIONS
+
+- Absolutely no advertisements.
+- No trackers.
+- No analytics.
+- No mandatory login.
+- No subscription system.
+- No unnecessary external APIs.
+- No intrusive popups.
+- No autoplay audio.
+- No paid dependencies.
+
+# 13. DEVELOPMENT WORKFLOW
+
+Work in phases.
+
+PHASE 1:
+Inspect the project and establish the file structure.
+
+PHASE 2:
+Build the main visual interface and responsive layout.
+
+PHASE 3:
+Implement the Pomodoro timer engine and test its accuracy.
+
+PHASE 4:
+Implement the background selection and customization system.
+
+PHASE 5:
+Implement the task manager.
+
+PHASE 6:
+Implement the ambient sound system.
+
+PHASE 7:
+Implement study statistics and settings.
+
+PHASE 8:
+Integrate everything and test the complete application.
+
+Do not stop after creating a visual mockup.
+
+Every visible control must perform its intended function.
+
+Do not leave placeholder buttons.
+
+# 14. FINAL QUALITY CHECK
+
+Before considering the project finished:
+
+- Test timer start, pause, resume, reset and skip.
+- Test automatic session transitions.
+- Test page refresh persistence.
+- Test background switching.
+- Test task creation and completion.
+- Test sound controls and volume.
+- Test statistics persistence.
+- Test settings persistence.
+- Test fullscreen.
+- Test mobile responsiveness.
+- Check browser console for errors.
+- Fix broken interactions.
+
+Deliver a complete, polished and functional NatureFlow study website.
+
+Explain how to run it locally and how to deploy it using GitHub Pages or Cloudflare Pages.
+
+Prioritize a beautiful experience without sacrificing functionality.
