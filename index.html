@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NatureFlow — Aesthetic Pomodoro Study Room</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="background-layer" id="bgLayer"></div>
+  <div class="background-overlay" id="bgOverlay"></div>
+
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">NatureFlow</div>
+      <div class="datetime" id="datetime"></div>
+    </header>
+
+    <main class="main">
+      <div class="timer-card">
+        <div class="session-label" id="sessionLabel">Focus</div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="progress-circle">
+          <svg class="timer-svg" width="260" height="260" viewBox="0 0 260 260">
+            <circle class="timer-bg" cx="130" cy="130" r="115"></circle>
+            <circle class="timer-progress" cx="130" cy="130" r="115" id="timerProgress"></circle>
+          </svg>
+          <div class="center-content">
+            <div class="task-label" id="taskLabel">No task selected</div>
+            <div class="session-counter" id="sessionCounter">0 sessions today</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="control-btn btn-start" id="btnStart" aria-label="Start timer">Start</button>
+          <button class="control-btn btn-pause" id="btnPause" aria-label="Pause timer" style="display:none">Pause</button>
+          <button class="control-btn btn-skip" id="btnSkip" aria-label="Skip session">Skip</button>
+          <button class="control-btn btn-reset" id="btnReset" aria-label="Reset timer">Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <button class="bottom-btn btn-tasks" id="btnTasks" aria-label="Task manager">Tasks</button>
+      <button class="bottom-btn btn-stats" id="btnStats" aria-label="Statistics">Stats</button>
+      <button class="bottom-btn btn-bg" id="btnBg" aria-label="Backgrounds">Background</button>
+      <button class="bottom-btn btn-settings" id="btnSettings" aria-label="Settings">Settings</button>
+    </footer>
+  </div>
+
+  <div class="panel-overlay" id="panelOverlay"></div>
+
+  <aside class="panel panel-tasks" id="panelTasks">
+    <div class="panel-header">
+      <h3>Tasks</h3>
+      <button class="panel-close" id="closeTasks" aria-label="Close tasks">&times;</button>
+    </div>
+    <div class="panel-content">
+      <div class="task-input-row">
+        <input type="text" id="taskInput" placeholder="Add a task..." />
+        <button id="btnAddTask" aria-label="Add task">+</button>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+      <div class="task-stats">
+        <span id="taskPending">0 pending</span>
+        <span class="divider">•</span>
+        <span id="taskCompleted">0 completed</span>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="panel panel-stats" id="panelStats">
+    <div class="panel-header">
+      <h3>Study Statistics</h3>
+      <button class="panel-close" id="closeStats" aria-label="Close statistics">&times;</button>
+    </div>
+    <div class="panel-content">
+      <div class="stat-row"><span class="stat-label">Completed Focus Sessions</span><span class="stat-value" id="statSessions">0</span></div>
+      <div class="stat-row"><span class="stat-label">Total Focus Minutes</span><span class="stat-value" id="statMinutes">0</span></div>
+      <div class="stat-row"><span class="stat-label">Today's Sessions</span><span class="stat-value" id="statTodaySessions">0</span></div>
+      <div class="stat-row"><span class="stat-label">Today's Focus Time</span><span class="stat-value" id="statTodayMinutes">0 min</span></div>
+      <div class="stat-row"><span class="stat-label">Current Streak</span><span class="stat-value" id="statStreak">0 days</span></div>
+      <canvas id="statChart" width="260" height="120"></canvas>
+    </div>
+  </aside>
+
+  <aside class="panel panel-backgrounds" id="panelBackgrounds">
+    <div class="panel-header">
+      <h3>Backgrounds</h3>
+      <button class="panel-close" id="closeBackgrounds" aria-label="Close backgrounds">&times;</button>
+    </div>
+    <div class="panel-content">
+      <div class="bg-presets">
+        <button class="bg-btn active" data-bg="misty-forest" aria-label="Misty forest">Misty Forest</button>
+        <button class="bg-btn" data-bg="rainy-cabin" aria-label="Rainy cabin">Rainy Cabin</button>
+        <button class="bg-btn" data-bg="mountain" aria-label="Mountain landscape">Mountain</button>
+        <button class="bg-btn" data-bg="forest-lake" aria-label="Forest lake">Forest Lake</button>
+        <button class="bg-btn" data-bg="woodland-interior" aria-label="Cozy woodland">Woodland Interior</button>
+        <button class="bg-btn" data-bg="night-forest" aria-label="Night forest">Night Forest</button>
+      </div>
+      <div class="bg-custom">
+        <label for="customBgUpload">Upload Custom Background</label>
+        <input type="file" id="customBgUpload" accept="image/*" />
+      </div>
+      <div class="bg-controls">
+        <div class="slider-row">
+          <label>Brightness</label>
+          <input type="range" id="bgBrightness" min="0" max="100" value="60" />
+        </div>
+        <div class="slider-row">
+          <label>Blur</label>
+          <input type="range" id="bgBlur" min="0" max="20" value="0" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="bgEffects" checked />
+          Visual Effects
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="panel panel-settings" id="panelSettings">
+    <div class="panel-header">
+      <h3>Settings</h3>
+      <button class="panel-close" id="closeSettings" aria-label="Close settings">&times;</button>
+    </div>
+    <div class="panel-content">
+      <div class="setting-row">
+        <label>Focus Duration (min)</label>
+        <input type="number" id="setFocus" min="1" max="120" value="25" />
+      </div>
+      <div class="setting-row">
+        <label>Short Break (min)</label>
+        <input type="number" id="setShortBreak" min="1" max="60" value="5" />
+      </div>
+      <div class="setting-row">
+        <label>Long Break (min)</label>
+        <input type="number" id="setLongBreak" min="1" max="120" value="15" />
+      </div>
+      <div class="setting-row">
+        <label>Sessions Before Long Break</label>
+        <input type="number" id="setLongBreakFreq" min="1" max="10" value="4" />
+      </div>
+      <div class="setting-row checkbox-row">
+        <label><input type="checkbox" id="setAutoBreak" /> Auto-start breaks</label>
+      </div>
+      <div class="setting-row checkbox-row">
+        <label><input type="checkbox" id="setAutoFocus" /> Auto-start focus sessions</label>
+      </div>
+      <div class="setting-row checkbox-row">
+        <label><input type="checkbox" id="setSound" checked /> Completion sound</label>
+      </div>
+      <div class="setting-row checkbox-row">
+        <label><input type="checkbox" id="setNotifications" /> Browser notifications</label>
+      </div>
+      <div class="setting-row">
+        <label>Background Brightness</label>
+        <input type="range" id="setBgBrightness" min="0" max="100" value="60" />
+      </div>
+      <div class="setting-row">
+        <label>Background Blur</label>
+        <input type="range" id="setBgBlur" min="0" max="20" value="0" />
+      </div>
+      <button class="btn-reset-all" id="btnResetAll" aria-label="Reset all settings">Reset All Settings</button>
+    </div>
+  </aside>
+
+  <div class="notification" id="notification"></div>
+
+  <script src="js/timer.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
